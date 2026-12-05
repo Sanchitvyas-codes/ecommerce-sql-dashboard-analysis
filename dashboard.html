@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-commerce Sales &amp; Customer Experience Dashboard</title>
+<style>
+:root{
+  --bg:#f3f4f8;--card:#ffffff;--ink:#161b2e;--mute:#6a7388;--line:#e4e7ef;--soft:#f0f2fa;
+  --accent:#4f46e5;--accent2:#0d9488;--amber:#f59e0b;--bad:#e11d48;--good:#16a34a;--mid:#d97706;
+  --shadow:0 1px 2px rgba(22,27,46,.05),0 6px 18px rgba(22,27,46,.06);
+  --hero1:#1e1b4b;--hero2:#4f46e5;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1120;--card:#161a2e;--ink:#e9ecf8;--mute:#98a1bb;--line:#262b45;--soft:#1d2240;
+  --accent:#8b86ff;--accent2:#2dd4bf;--amber:#fbbf24;--bad:#fb7185;--good:#4ade80;--mid:#fbbf24;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);--hero1:#14123a;--hero2:#3730a3;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;padding:34px 16px 70px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.hero .wrap{padding:0}
+.hero h1{margin:0 0 6px;font-size:28px;letter-spacing:-.01em}
+.hero p{margin:0 0 16px;opacity:.85;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:12.5px}
+main{margin-top:-46px;padding-bottom:48px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:22px}
+.card{min-width:0;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:18px;border:1px solid var(--line)}
+.kpi{position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent))}
+.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-size:28px;font-weight:700;margin:2px 0 0;letter-spacing:-.02em}
+.kpi .s{color:var(--mute);font-size:12.5px}
+h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font-size:16px;margin:0 0 2px}.hint{color:var(--mute);font-size:12.5px;margin:0 0 12px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(480px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g2w{grid-template-columns:repeat(auto-fit,minmax(520px,1fr))}
+@media(max-width:560px){.g2,.g2w,.g3,.ins{grid-template-columns:1fr}.hero h1{font-size:23px}}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+.toggle{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px;float:right}
+.toggle button{border:0;background:transparent;color:var(--mute);padding:4px 12px;border-radius:6px;font:inherit;font-size:12.5px;cursor:pointer}
+.toggle button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.barcell{display:flex;align-items:center;gap:8px;min-width:150px}
+.bar{height:8px;border-radius:4px;background:var(--accent);flex:none}
+.pill{display:inline-block;min-width:44px;text-align:center;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+.pill.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.pill.mid{background:color-mix(in srgb,var(--mid) 16%,transparent);color:var(--mid)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{border-radius:12px;padding:14px;background:var(--soft);border-top:4px solid var(--c)}
+.tile .t{font-size:12px;color:var(--mute)}.tile .b{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.tile .u{font-size:12.5px;color:var(--mute)}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut svg{width:170px;flex:none}
+.legend{flex:1;min-width:150px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:8px;padding:3px 0}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+@media(max-width:560px){.ins{grid-template-columns:1fr}}
+.ic{position:relative;padding-left:56px}
+.ic .num{position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.ic h4{margin:0 0 4px;font-size:15px}.ic p{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
+.ic .act{font-size:13px;background:var(--soft);border-radius:8px;padding:7px 10px;color:var(--ink)}
+.ic .act b{color:var(--accent)}
+#tip{position:fixed;pointer-events:none;background:#161b2e;color:#fff;padding:6px 10px;border-radius:8px;font-size:12.5px;line-height:1.4;opacity:0;transition:opacity .08s;z-index:9;max-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+footer{color:var(--mute);font-size:12.5px;text-align:center;margin-top:28px}
+</style></head><body>
+<div class="hero"><div class="wrap">
+  <h1>E-commerce Sales &amp; Customer Experience</h1>
+  <p>Where a Brazilian online marketplace earns its revenue, and where late deliveries and one-time buyers cost it customers. Built from SQL queries on the Olist public dataset.</p>
+  <div class="chips" id="chips"></div>
+</div></div>
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <h2 class="sec">Sales trend</h2>
+  <div class="card">
+    <div class="toggle" id="trendToggle"><button class="on" data-m="revenue">Revenue</button><button data-m="orders">Orders</button></div>
+    <h3>Monthly performance</h3><p class="hint">Delivered orders, Jan 2017 to Aug 2018 (full months only). Hover a point for details.</p>
+    <div id="c_trend"></div>
+  </div>
+
+  <h2 class="sec">What sells</h2>
+  <div class="grid g2w">
+    <div class="card"><h3>Top 10 categories</h3><p class="hint">Revenue, price level, customer rating and shipping burden.</p><div id="t_cat" style="overflow-x:auto"></div></div>
+    <div class="card"><h3>Payment mix</h3><p class="hint">Share of payment value on delivered orders.</p><div id="c_pay" class="donut"></div>
+      <h3 style="margin-top:22px">Orders by weekday</h3><p class="hint">Delivered orders, whole period.</p><div id="c_dow"></div></div>
+  </div>
+
+  <h2 class="sec">Customer experience</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Late delivery vs review score</h3><p class="hint">Average review by how early or late the order arrived.</p><div class="tiles" id="tiles"></div></div>
+    <div class="card"><h3>Review score distribution</h3><p class="hint">Share of reviews by stars.</p><div id="c_rev"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Delivery performance by state</h3><p class="hint">Top 10 states by revenue.</p><div id="t_state" style="overflow-x:auto"></div></div>
+    <div class="card"><h3>Customer loyalty</h3><p class="hint">Customers who bought once vs more than once.</p><div id="c_rep" class="donut"></div>
+      <h3 style="margin-top:22px">Top 10 sellers</h3><p class="hint">By revenue, with average review of their orders.</p><div id="t_sell" style="overflow-x:auto"></div></div>
+  </div>
+
+  <h2 class="sec">Insights and recommendations</h2>
+  <div class="ins" id="ins"></div>
+
+  <footer>Source: Olist Brazilian E-commerce dataset (Kaggle) &middot; 13 SQL queries in queries.sql &middot; amounts in BRL &middot; delivered orders only</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D={"q1_kpis": [{"orders": 96478, "revenue": 13221498.0, "avg_order_value": 137.04, "unique_customers": 93358}], "q2_monthly_revenue_growth": [{"month": "2017-01", "orders": 750, "revenue": 111798.0, "mom_growth_pct": NaN}, {"month": "2017-02", "orders": 1653, "revenue": 234223.0, "mom_growth_pct": 109.5}, {"month": "2017-03", "orders": 2546, "revenue": 359199.0, "mom_growth_pct": 53.4}, {"month": "2017-04", "orders": 2303, "revenue": 340670.0, "mom_growth_pct": -5.2}, {"month": "2017-05", "orders": 3546, "revenue": 489338.0, "mom_growth_pct": 43.6}, {"month": "2017-06", "orders": 3135, "revenue": 421923.0, "mom_growth_pct": -13.8}, {"month": "2017-07", "orders": 3872, "revenue": 481605.0, "mom_growth_pct": 14.1}, {"month": "2017-08", "orders": 4193, "revenue": 554700.0, "mom_growth_pct": 15.2}, {"month": "2017-09", "orders": 4150, "revenue": 607400.0, "mom_growth_pct": 9.5}, {"month": "2017-10", "orders": 4478, "revenue": 648248.0, "mom_growth_pct": 6.7}, {"month": "2017-11", "orders": 7289, "revenue": 987765.0, "mom_growth_pct": 52.4}, {"month": "2017-12", "orders": 5513, "revenue": 726033.0, "mom_growth_pct": -26.5}, {"month": "2018-01", "orders": 7069, "revenue": 924645.0, "mom_growth_pct": 27.4}, {"month": "2018-02", "orders": 6555, "revenue": 826437.0, "mom_growth_pct": -10.6}, {"month": "2018-03", "orders": 7003, "revenue": 953356.0, "mom_growth_pct": 15.4}, {"month": "2018-04", "orders": 6798, "revenue": 973534.0, "mom_growth_pct": 2.1}, {"month": "2018-05", "orders": 6749, "revenue": 977545.0, "mom_growth_pct": 0.4}, {"month": "2018-06", "orders": 6099, "revenue": 856078.0, "mom_growth_pct": -12.4}, {"month": "2018-07", "orders": 6159, "revenue": 867953.0, "mom_growth_pct": 1.4}, {"month": "2018-08", "orders": 6351, "revenue": 838577.0, "mom_growth_pct": -3.4}], "q3_top_categories": [{"category": "health_beauty", "orders": 8647, "revenue": 1233132.0, "revenue_share_pct": 9.3}, {"category": "watches_gifts", "orders": 5495, "revenue": 1166177.0, "revenue_share_pct": 8.8}, {"category": "bed_bath_table", "orders": 9272, "revenue": 1023435.0, "revenue_share_pct": 7.7}, {"category": "sports_leisure", "orders": 7530, "revenue": 954853.0, "revenue_share_pct": 7.2}, {"category": "computers_accessories", "orders": 6530, "revenue": 888725.0, "revenue_share_pct": 6.7}, {"category": "furniture_decor", "orders": 6307, "revenue": 711928.0, "revenue_share_pct": 5.4}, {"category": "housewares", "orders": 5743, "revenue": 615629.0, "revenue_share_pct": 4.7}, {"category": "cool_stuff", "orders": 3559, "revenue": 610204.0, "revenue_share_pct": 4.6}, {"category": "auto", "orders": 3810, "revenue": 578967.0, "revenue_share_pct": 4.4}, {"category": "toys", "orders": 3804, "revenue": 471286.0, "revenue_share_pct": 3.6}, {"category": "garden_tools", "orders": 3448, "revenue": 470495.0, "revenue_share_pct": 3.6}, {"category": "baby", "orders": 2809, "revenue": 400422.0, "revenue_share_pct": 3.0}, {"category": "perfumery", "orders": 3086, "revenue": 390145.0, "revenue_share_pct": 3.0}, {"category": "telephony", "orders": 4093, "revenue": 309860.0, "revenue_share_pct": 2.3}, {"category": "office_furniture", "orders": 1254, "revenue": 268154.0, "revenue_share_pct": 2.0}, {"category": "stationery", "orders": 2264, "revenue": 223789.0, "revenue_share_pct": 1.7}, {"category": "computers", "orders": 177, "revenue": 218684.0, "revenue_share_pct": 1.7}, {"category": "pet_shop", "orders": 1688, "revenue": 211696.0, "revenue_share_pct": 1.6}, {"category": "musical_instruments", "orders": 611, "revenue": 184316.0, "revenue_share_pct": 1.4}, {"category": "small_appliances", "orders": 609, "revenue": 182754.0, "revenue_share_pct": 1.4}, {"category": "unknown", "orders": 1392, "revenue": 170727.0, "revenue_share_pct": 1.3}, {"category": "electronics", "orders": 2517, "revenue": 155044.0, "revenue_share_pct": 1.2}, {"category": "fashion_bags_accessories", "orders": 1820, "revenue": 149329.0, "revenue_share_pct": 1.1}, {"category": "consoles_games", "orders": 1018, "revenue": 148003.0, "revenue_share_pct": 1.1}, {"category": "construction_tools_construction", "orders": 736, "revenue": 142108.0, "revenue_share_pct": 1.1}, {"category": "luggage_accessories", "orders": 1019, "revenue": 138702.0, "revenue_share_pct": 1.0}, {"category": "home_appliances_2", "orders": 227, "revenue": 107954.0, "revenue_share_pct": 0.8}, {"category": "home_construction", "orders": 483, "revenue": 81408.0, "revenue_share_pct": 0.6}, {"category": "home_appliances", "orders": 747, "revenue": 78832.0, "revenue_share_pct": 0.6}, {"category": "agro_industry_and_commerce", "orders": 177, "revenue": 70566.0, "revenue_share_pct": 0.5}, {"category": "furniture_living_room", "orders": 414, "revenue": 67351.0, "revenue_share_pct": 0.5}, {"category": "home_confort", "orders": 392, "revenue": 58008.0, "revenue_share_pct": 0.4}, {"category": "fixed_telephony", "orders": 212, "revenue": 55315.0, "revenue_share_pct": 0.4}, {"category": "air_conditioning", "orders": 246, "revenue": 53324.0, "revenue_share_pct": 0.4}, {"category": "audio", "orders": 348, "revenue": 50571.0, "revenue_share_pct": 0.4}, {"category": "small_appliances_home_oven_and_coffee", "orders": 72, "revenue": 46590.0, "revenue_share_pct": 0.4}, {"category": "kitchen_dining_laundry_garden_furniture", "orders": 241, "revenue": 45532.0, "revenue_share_pct": 0.3}, {"category": "books_general_interest", "orders": 496, "revenue": 45302.0, "revenue_share_pct": 0.3}, {"category": "construction_tools_lights", "orders": 242, "revenue": 39957.0, "revenue_share_pct": 0.3}, {"category": "construction_tools_safety", "orders": 159, "revenue": 38773.0, "revenue_share_pct": 0.3}, {"category": "industry_commerce_and_business", "orders": 232, "revenue": 38499.0, "revenue_share_pct": 0.3}, {"category": "food", "orders": 441, "revenue": 28731.0, "revenue_share_pct": 0.2}, {"category": "market_place", "orders": 274, "revenue": 27796.0, "revenue_share_pct": 0.2}, {"category": "costruction_tools_garden", "orders": 190, "revenue": 25096.0, "revenue_share_pct": 0.2}, {"category": "art", "orders": 195, "revenue": 23657.0, "revenue_share_pct": 0.2}, {"category": "fashion_shoes", "orders": 235, "revenue": 23001.0, "revenue_share_pct": 0.2}, {"category": "drinks", "orders": 287, "revenue": 21530.0, "revenue_share_pct": 0.2}, {"category": "signaling_and_security", "orders": 138, "revenue": 21315.0, "revenue_share_pct": 0.2}, {"category": "furniture_bedroom", "orders": 90, "revenue": 19052.0, "revenue_share_pct": 0.1}, {"category": "books_technical", "orders": 256, "revenue": 18702.0, "revenue_share_pct": 0.1}, {"category": "costruction_tools_tools", "orders": 97, "revenue": 15904.0, "revenue_share_pct": 0.1}, {"category": "food_drink", "orders": 221, "revenue": 14943.0, "revenue_share_pct": 0.1}, {"category": "fashion_male_clothing", "orders": 106, "revenue": 10452.0, "revenue_share_pct": 0.1}, {"category": "fashion_underwear_beach", "orders": 117, "revenue": 9306.0, "revenue_share_pct": 0.1}, {"category": "christmas_supplies", "orders": 125, "revenue": 8738.0, "revenue_share_pct": 0.1}, {"category": "tablets_printing_image", "orders": 79, "revenue": 7528.0, "revenue_share_pct": 0.1}, {"category": "cine_photo", "orders": 63, "revenue": 6674.0, "revenue_share_pct": 0.1}, {"category": "music", "orders": 38, "revenue": 6034.0, "revenue_share_pct": 0.0}, {"category": "dvds_blu_ray", "orders": 56, "revenue": 4543.0, "revenue_share_pct": 0.0}, {"category": "party_supplies", "orders": 38, "revenue": 4465.0, "revenue_share_pct": 0.0}, {"category": "books_imported", "orders": 50, "revenue": 4419.0, "revenue_share_pct": 0.0}, {"category": "furniture_mattress_and_upholstery", "orders": 37, "revenue": 4323.0, "revenue_share_pct": 0.0}, {"category": "portateis_cozinha_e_preparadores_de_alimentos", "orders": 13, "revenue": 3934.0, "revenue_share_pct": 0.0}, {"category": "fashio_female_clothing", "orders": 36, "revenue": 2635.0, "revenue_share_pct": 0.0}, {"category": "fashion_sport", "orders": 26, "revenue": 2095.0, "revenue_share_pct": 0.0}, {"category": "la_cuisine", "orders": 13, "revenue": 2055.0, "revenue_share_pct": 0.0}, {"category": "arts_and_craftmanship", "orders": 23, "revenue": 1814.0, "revenue_share_pct": 0.0}, {"category": "diapers_and_hygiene", "orders": 25, "revenue": 1501.0, "revenue_share_pct": 0.0}, {"category": "pc_gamer", "orders": 7, "revenue": 1307.0, "revenue_share_pct": 0.0}, {"category": "flowers", "orders": 29, "revenue": 1110.0, "revenue_share_pct": 0.0}, {"category": "home_comfort_2", "orders": 24, "revenue": 760.0, "revenue_share_pct": 0.0}, {"category": "cds_dvds_musicals", "orders": 12, "revenue": 730.0, "revenue_share_pct": 0.0}, {"category": "fashion_childrens_clothes", "orders": 7, "revenue": 520.0, "revenue_share_pct": 0.0}, {"category": "security_and_services", "orders": 2, "revenue": 283.0, "revenue_share_pct": 0.0}], "q4_delay_vs_review": [{"delivery_bucket": "1. On time / early", "reviews": 88163, "avg_review_score": 4.29, "pct_bad_reviews": 9.2}, {"delivery_bucket": "2. Late 1-7 days", "reviews": 4409, "avg_review_score": 3.18, "pct_bad_reviews": 36.0}, {"delivery_bucket": "3. Late 8+ days", "reviews": 3252, "avg_review_score": 1.73, "pct_bad_reviews": 78.3}], "q5_repeat_customers": [{"segment": "One-time", "customers": 90557, "pct_of_customers": 97.0}, {"segment": "Repeat (2+)", "customers": 2801, "pct_of_customers": 3.0}], "q6_top_sellers": [{"rnk": 1, "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2", "orders": 1124, "revenue": 226988.0, "avg_review": 4.14}, {"rnk": 2, "seller_id": "53243585a1d6dc2643021fd1853d8905", "orders": 348, "revenue": 217940.0, "avg_review": 4.13}, {"rnk": 3, "seller_id": "4a3ca9315b744ce9f8e9374361493884", "orders": 1772, "revenue": 196882.0, "avg_review": 3.83}, {"rnk": 4, "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94", "orders": 578, "revenue": 190917.0, "avg_review": 4.37}, {"rnk": 5, "seller_id": "7c67e1448b00f6e969d365cea6b010ab", "orders": 973, "revenue": 186570.0, "avg_review": 3.35}, {"rnk": 6, "seller_id": "7e93a43ef30c4f03f38b393420bc753a", "orders": 319, "revenue": 165981.0, "avg_review": 4.36}, {"rnk": 7, "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a", "orders": 1311, "revenue": 159817.0, "avg_review": 4.07}, {"rnk": 8, "seller_id": "7a67c85e85bb2ce8582c35f2203ad736", "orders": 1145, "revenue": 139659.0, "avg_review": 4.27}, {"rnk": 9, "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa", "orders": 910, "revenue": 138209.0, "avg_review": 3.87}, {"rnk": 10, "seller_id": "955fee9216a65b617aa5c0531780ce60", "orders": 1261, "revenue": 131837.0, "avg_review": 4.09}], "q7_revenue_by_state": [{"state": "SP", "orders": 40501, "revenue": 5067633.0}, {"state": "RJ", "orders": 12350, "revenue": 1759651.0}, {"state": "MG", "orders": 11354, "revenue": 1552482.0}, {"state": "RS", "orders": 5345, "revenue": 728897.0}, {"state": "PR", "orders": 4923, "revenue": 666064.0}, {"state": "SC", "orders": 3546, "revenue": 507012.0}, {"state": "BA", "orders": 3256, "revenue": 493584.0}, {"state": "DF", "orders": 2080, "revenue": 296498.0}, {"state": "GO", "orders": 1957, "revenue": 282837.0}, {"state": "ES", "orders": 1995, "revenue": 268643.0}, {"state": "PE", "orders": 1593, "revenue": 251889.0}, {"state": "CE", "orders": 1279, "revenue": 219757.0}, {"state": "PA", "orders": 946, "revenue": 174471.0}, {"state": "MT", "orders": 886, "revenue": 152192.0}, {"state": "MA", "orders": 717, "revenue": 117009.0}, {"state": "MS", "orders": 701, "revenue": 115430.0}, {"state": "PB", "orders": 517, "revenue": 112587.0}, {"state": "PI", "orders": 476, "revenue": 84721.0}, {"state": "RN", "orders": 474, "revenue": 82106.0}, {"state": "AL", "orders": 397, "revenue": 78856.0}, {"state": "SE", "orders": 335, "revenue": 56574.0}, {"state": "TO", "orders": 274, "revenue": 48403.0}, {"state": "RO", "orders": 243, "revenue": 45683.0}, {"state": "AM", "orders": 145, "revenue": 22156.0}, {"state": "AC", "orders": 80, "revenue": 15931.0}, {"state": "AP", "orders": 67, "revenue": 13375.0}, {"state": "RR", "orders": 41, "revenue": 7057.0}], "q8_payment_mix": [{"payment_type": "credit_card", "orders": 74304, "payment_value": 12101095.0, "pct_of_value": 78.5}, {"payment_type": "boleto", "orders": 19191, "payment_value": 2769933.0, "pct_of_value": 18.0}, {"payment_type": "voucher", "orders": 3679, "payment_value": 343013.0, "pct_of_value": 2.2}, {"payment_type": "debit_card", "orders": 1485, "payment_value": 208421.0, "pct_of_value": 1.4}], "q9_review_distribution": [{"stars": 1, "reviews": 9406, "pct": 9.8}, {"stars": 2, "reviews": 2941, "pct": 3.1}, {"stars": 3, "reviews": 7961, "pct": 8.3}, {"stars": 4, "reviews": 18987, "pct": 19.7}, {"stars": 5, "reviews": 57066, "pct": 59.2}], "q10_delivery_stats": [{"avg_delivery_days": 12.6, "avg_promised_days": 23.7, "on_time_pct": 91.9, "avg_review": 4.16}], "q11_orders_by_weekday": [{"dow": 0, "orders": 11635, "revenue": 1545648.0}, {"dow": 1, "orders": 15701, "revenue": 2168906.0}, {"dow": 2, "orders": 15503, "revenue": 2122265.0}, {"dow": 3, "orders": 15076, "revenue": 2051534.0}, {"dow": 4, "orders": 14323, "revenue": 1958600.0}, {"dow": 5, "orders": 13685, "revenue": 1910496.0}, {"dow": 6, "orders": 10555, "revenue": 1464050.0}], "q12_state_delivery": [{"state": "SP", "orders": 40494, "revenue": 5066563.0, "avg_delivery_days": 8.8, "late_pct": 5.9}, {"state": "RJ", "orders": 12350, "revenue": 1759651.0, "avg_delivery_days": 15.3, "late_pct": 13.5}, {"state": "MG", "orders": 11354, "revenue": 1552482.0, "avg_delivery_days": 12.0, "late_pct": 5.6}, {"state": "RS", "orders": 5344, "revenue": 728718.0, "avg_delivery_days": 15.3, "late_pct": 7.1}, {"state": "PR", "orders": 4923, "revenue": 666064.0, "avg_delivery_days": 12.0, "late_pct": 5.0}, {"state": "SC", "orders": 3546, "revenue": 507012.0, "avg_delivery_days": 15.0, "late_pct": 9.8}, {"state": "BA", "orders": 3256, "revenue": 493584.0, "avg_delivery_days": 19.3, "late_pct": 14.0}, {"state": "DF", "orders": 2080, "revenue": 296498.0, "avg_delivery_days": 13.0, "late_pct": 7.1}, {"state": "GO", "orders": 1957, "revenue": 282837.0, "avg_delivery_days": 15.6, "late_pct": 8.2}, {"state": "ES", "orders": 1995, "revenue": 268643.0, "avg_delivery_days": 15.8, "late_pct": 12.2}], "q13_category_detail": [{"category": "health_beauty", "revenue": 1233132.0, "orders": 8647, "avg_item_price": 130.3, "avg_review": 4.19, "freight_pct_of_price": 14.5}, {"category": "watches_gifts", "revenue": 1166177.0, "orders": 5495, "avg_item_price": 199.0, "avg_review": 4.07, "freight_pct_of_price": 8.4}, {"category": "bed_bath_table", "revenue": 1023435.0, "orders": 9272, "avg_item_price": 93.4, "avg_review": 3.92, "freight_pct_of_price": 19.7}, {"category": "sports_leisure", "revenue": 954853.0, "orders": 7530, "avg_item_price": 113.3, "avg_review": 4.17, "freight_pct_of_price": 17.1}, {"category": "computers_accessories", "revenue": 888725.0, "orders": 6530, "avg_item_price": 116.3, "avg_review": 3.99, "freight_pct_of_price": 16.2}, {"category": "furniture_decor", "revenue": 711928.0, "orders": 6307, "avg_item_price": 87.2, "avg_review": 3.95, "freight_pct_of_price": 23.7}, {"category": "housewares", "revenue": 615629.0, "orders": 5743, "avg_item_price": 90.6, "avg_review": 4.11, "freight_pct_of_price": 23.2}, {"category": "cool_stuff", "revenue": 610204.0, "orders": 3559, "avg_item_price": 164.1, "avg_review": 4.19, "freight_pct_of_price": 13.4}, {"category": "auto", "revenue": 578967.0, "orders": 3810, "avg_item_price": 139.8, "avg_review": 4.12, "freight_pct_of_price": 15.6}, {"category": "toys", "revenue": 471286.0, "orders": 3804, "avg_item_price": 116.9, "avg_review": 4.21, "freight_pct_of_price": 16.1}]}, INS=[{"title": "Late delivery is the biggest satisfaction killer", "text": "Orders that arrive on time average 4.29 stars. Orders 1-7 days late drop to 3.18, and 8+ days late to 1.73, with 78.3% giving 1-2 stars. Overall only 8.1% of orders are late, so the problem is small but very costly.", "action": "Alert sellers and carriers on orders approaching the promised date, and offer proactive updates or vouchers for late orders."}, {"title": "Retention is the largest untapped lever", "text": "Only 3.0% of customers (2,801) ever bought a second time. Acquisition is doing the work while loyalty is almost absent.", "action": "Send a follow-up offer a few weeks after delivery and A/B test loyalty perks to see which lift the repeat rate."}, {"title": "BA and similar far states wait much longer", "text": "SP (38.3% of revenue) gets orders in 8.8 days with 5.9% late. BA takes 19.3 days and 14.0% arrive late.", "action": "Stock popular items in regional warehouses and set longer, realistic promises for far states."}, {"title": "Revenue is broad, not dependent on one category", "text": "The top 3 of 74 categories make up 25.8% of revenue and the top 10 make up 62.4%. furniture decor carries the heaviest shipping cost at 23.7% of item price, and bed bath table has the lowest rating of the top 10 (3.92).", "action": "Focus merchandising on the top 10, review shipping costs on bulky items, and check quality issues in the lowest-rated category."}, {"title": "Plan for the November peak and weekday demand", "text": "November 2017 hit BRL 987,765 (52.4% above October). Monday is the busiest day (15,701 orders) and Saturday the quietest (10,555).", "action": "Add delivery capacity and stock before November, and schedule promotions for the start of the week."}, {"title": "Payments lean on cards, with a sizeable boleto group", "text": "Credit cards are 78.5% of payment value and boleto (bank slip) is 18.0%. Boleto is a bank slip that must be paid before the order is confirmed, so it adds friction.", "action": "Nudge boleto users to instant methods and send payment reminders before the slip expires."}], META={"chips": ["96,478 delivered orders", "93,358 customers", "74 product categories", "Jan 2017 - Aug 2018 trend", "Source: Olist (Kaggle)"]};
+const $=id=>document.getElementById(id);
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':String(Math.round(n));
+const int=n=>Math.round(n).toLocaleString('en-US');
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mlabel=m=>MN[+m.slice(5,7)-1]+' '+m.slice(2,4);
+const chip=(v,g,m)=>`<span class="pill ${v>=g?'good':v>=m?'mid':'bad'}">${v.toFixed(2)}</span>`;
+const tipAttr=t=>`data-tip="${t.replace(/"/g,'&quot;')}"`;
+
+/* ---------- hero chips + KPIs ---------- */
+$('chips').innerHTML=META.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+const k=D.q1_kpis[0], ds=D.q10_delivery_stats[0], rep=D.q5_repeat_customers.find(r=>r.segment.startsWith('Repeat'));
+const kp=[
+ ['Revenue','BRL '+fmtK(k.revenue),'Product sales, delivered orders','var(--accent)'],
+ ['Orders',int(k.orders),'Across '+int(k.unique_customers)+' unique customers','var(--accent2)'],
+ ['Avg order value','BRL '+k.avg_order_value.toFixed(2),'Product price per order, excl. freight','var(--amber)'],
+ ['Avg review',ds.avg_review.toFixed(2)+' / 5','Across all delivered orders','var(--good)'],
+ ['On-time delivery',ds.on_time_pct+'%','Delivered by the promised date','var(--accent2)'],
+ ['Avg delivery time',ds.avg_delivery_days+' days','Promised: '+ds.avg_promised_days+' days on average','var(--accent)'],
+ ['Repeat customers',rep.pct_of_customers+'%',int(rep.customers)+' bought more than once','var(--bad)'],
+ ['Unique customers',int(k.unique_customers),'People, not order IDs','var(--amber)']];
+$('kpis').innerHTML=kp.map(([l,v,s,c])=>`<div class="card kpi" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+/* ---------- trend (area chart with toggle) ---------- */
+let mode='revenue';
+function trend(){
+  const rows=D.q2_monthly_revenue_growth, W=760,H=300,l=54,r=16,t=22,b=30;
+  const vals=rows.map(d=>d[mode]), max=Math.max(...vals)*1.08;
+  const X=i=>l+(W-l-r)*i/(rows.length-1), Y=v=>t+(H-t-b)*(1-v/max);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly ${mode} trend"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--accent);stop-opacity:.35"/><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs>`;
+  for(let g=0;g<=4;g++){const v=max*g/4,y=Y(v);s+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${l-8}" y="${y+4}" text-anchor="end">${fmtK(v)}</text>`;}
+  const pts=rows.map((d,i)=>X(i)+','+Y(d[mode])).join(' ');
+  s+=`<polygon points="${l},${Y(0)} ${pts} ${X(rows.length-1)},${Y(0)}" fill="url(#ag)"/><polyline points="${pts}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  rows.forEach((d,i)=>{
+    if(i%3==0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${mlabel(d.month)}</text>`;
+    const g=d.mom_growth_pct==null?'':`<br>MoM: ${d.mom_growth_pct>0?'+':''}${d.mom_growth_pct}%`;
+    s+=`<circle cx="${X(i)}" cy="${Y(d[mode])}" r="4" style="fill:var(--card);stroke:var(--accent)" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(d[mode])}" r="13" fill="transparent" ${tipAttr('<b>'+mlabel(d.month)+'</b><br>Revenue: BRL '+int(d.revenue)+'<br>Orders: '+int(d.orders)+g)}/>`;
+  });
+  const pk=vals.indexOf(Math.max(...vals));
+  s+=`<text x="${X(pk)}" y="${Y(vals[pk])-12}" text-anchor="middle" style="fill:var(--ink);font-weight:600">Peak: ${mlabel(rows[pk].month)}</text></svg>`;
+  $('c_trend').innerHTML=s;
+}
+$('trendToggle').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;mode=m;[...$('trendToggle').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));trend();});
+trend();
+
+/* ---------- category table ---------- */
+(function(){
+  const share={};D.q3_top_categories.forEach(c=>share[c.category]=c.revenue_share_pct);
+  const rows=D.q13_category_detail,max=Math.max(...rows.map(r=>r.revenue));
+  $('t_cat').innerHTML='<table><thead><tr><th>Category</th><th>Revenue (BRL)</th><th class="n">Share</th><th class="n">Avg price</th><th class="n">Review</th><th class="n">Freight %</th></tr></thead><tbody>'+
+   rows.map(r=>`<tr><td>${r.category.replace(/_/g,' ')}</td><td><div class="barcell"><div class="bar" style="width:${Math.max(6,r.revenue/max*110)}px"></div>${fmtK(r.revenue)}</div></td><td class="n">${share[r.category]}%</td><td class="n">${r.avg_item_price.toFixed(0)}</td><td class="n">${chip(r.avg_review,4.1,3.95)}</td><td class="n">${r.freight_pct_of_price}%</td></tr>`).join('')+'</tbody></table>';
+})();
+
+/* ---------- donuts ---------- */
+function donut(el,items,colors,center){
+  const R=60,C=2*Math.PI*R,tot=items.reduce((a,i)=>a+i.v,0);let off=0;
+  let s=`<svg viewBox="0 0 170 170" role="img"><g transform="rotate(-90 85 85)"><circle cx="85" cy="85" r="${R}" fill="none" style="stroke:var(--soft)" stroke-width="26"/>`;
+  items.forEach((it,i)=>{const len=it.v/tot*C;s+=`<circle cx="85" cy="85" r="${R}" fill="none" style="stroke:${colors[i]}" stroke-width="26" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" ${tipAttr('<b>'+it.label+'</b><br>'+it.tip)}/>`;off+=len;});
+  s+='</g>';
+  if(center)s+=`<text x="85" y="86" text-anchor="middle" style="fill:var(--ink);font-size:24px;font-weight:700">${center[0]}</text><text x="85" y="104" text-anchor="middle">${center[1]}</text>`;
+  s+='</svg><div class="legend">'+items.map((it,i)=>`<div><span class="dot" style="background:${colors[i]}"></span>${it.label}<b>${it.pct}%</b></div>`).join('')+'</div>';
+  $(el).innerHTML=s;
+}
+const PN={credit_card:'Credit card',boleto:'Boleto',voucher:'Voucher',debit_card:'Debit card'};
+donut('c_pay',D.q8_payment_mix.map(p=>({label:PN[p.payment_type]||p.payment_type,v:p.payment_value,pct:p.pct_of_value,tip:'BRL '+fmtK(p.payment_value)+' &middot; '+int(p.orders)+' orders'})),['var(--accent)','var(--accent2)','var(--amber)','var(--bad)']);
+donut('c_rep',D.q5_repeat_customers.map(r=>({label:r.segment,v:r.customers,pct:r.pct_of_customers,tip:int(r.customers)+' customers'})),['var(--accent2)','var(--bad)'],[rep.pct_of_customers+'%','repeat']);
+
+/* ---------- vertical bars ---------- */
+function vbars(el,rows,colorFn,labelFn,tipFn,valFmt){
+  const W=520,H=190,l=8,r=8,t=22,b=26,max=Math.max(...rows.map(d=>d.v))*1.1,bw=(W-l-r)/rows.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach((d,i)=>{const h=(H-t-b)*d.v/max,x=l+i*bw+bw*.18,w=bw*.64,y=H-b-h;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" style="fill:${colorFn(d,i)}" ${tipAttr(tipFn(d))}/><text x="${x+w/2}" y="${y-6}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${valFmt(d.v)}</text><text x="${x+w/2}" y="${H-8}" text-anchor="middle">${labelFn(d)}</text>`;});
+  $(el).innerHTML=s+'</svg>';
+}
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+(function(){const rows=D.q11_orders_by_weekday.map(d=>({v:d.orders,rev:d.revenue,dow:d.dow}));const mx=Math.max(...rows.map(r=>r.v));
+ vbars('c_dow',rows,d=>d.v===mx?'var(--accent)':'color-mix(in srgb,var(--accent) 38%,transparent)',d=>DN[d.dow],d=>'<b>'+DN[d.dow]+'</b><br>'+int(d.v)+' orders<br>BRL '+fmtK(d.rev),v=>fmtK(v));})();
+const SC={1:'var(--bad)',2:'#f97316',3:'var(--amber)',4:'#84cc16',5:'var(--good)'};
+vbars('c_rev',D.q9_review_distribution.map(d=>({v:d.pct,stars:d.stars,n:d.reviews})),d=>SC[d.stars],d=>d.stars+'★',d=>'<b>'+d.stars+' stars</b><br>'+int(d.n)+' reviews',v=>v+'%');
+
+/* ---------- delivery tiles ---------- */
+$('tiles').innerHTML=D.q4_delay_vs_review.map((d,i)=>{const c=['var(--good)','var(--amber)','var(--bad)'][i];
+ return `<div class="tile" style="--c:${c}"><div class="t">${d.delivery_bucket.slice(3)}</div><div class="b">${d.avg_review_score.toFixed(2)}</div><div class="u">avg review &middot; ${d.pct_bad_reviews}% give 1-2 stars</div><div class="u">${int(d.reviews)} reviews</div></div>`;}).join('');
+
+/* ---------- state table ---------- */
+(function(){
+  const rows=D.q12_state_delivery,mx=Math.max(...rows.map(r=>r.revenue));
+  $('t_state').innerHTML='<table><thead><tr><th>State</th><th>Revenue (BRL)</th><th class="n">Orders</th><th class="n">Avg days</th><th class="n">Late %</th></tr></thead><tbody>'+
+   rows.map(r=>`<tr><td><b>${r.state}</b></td><td><div class="barcell"><div class="bar" style="width:${Math.max(6,r.revenue/mx*100)}px"></div>${fmtK(r.revenue)}</div></td><td class="n">${int(r.orders)}</td><td class="n">${r.avg_delivery_days}</td><td class="n"><span class="pill ${r.late_pct<=6?'good':r.late_pct<=10?'mid':'bad'}">${r.late_pct}%</span></td></tr>`).join('')+'</tbody></table>';
+})();
+
+/* ---------- sellers table ---------- */
+$('t_sell').innerHTML='<table><thead><tr><th>#</th><th>Seller</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Review</th></tr></thead><tbody>'+
+ D.q6_top_sellers.map(r=>`<tr><td>${r.rnk}</td><td><code>${r.seller_id.slice(0,8)}</code></td><td class="n">${int(r.orders)}</td><td class="n">${fmtK(r.revenue)}</td><td class="n">${chip(r.avg_review,4.1,3.8)}</td></tr>`).join('')+'</tbody></table>';
+
+/* ---------- insights ---------- */
+$('ins').innerHTML=INS.map((i,n)=>`<div class="card ic"><div class="num">${n+1}</div><h4>${i.title}</h4><p>${i.text}</p><div class="act"><b>Action:</b> ${i.action}</div></div>`).join('');
+
+/* ---------- tooltip ---------- */
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{
+  const el=e.target.closest&&e.target.closest('[data-tip]');
+  if(!el){tip.style.opacity=0;return;}
+  tip.innerHTML=el.getAttribute('data-tip');tip.style.opacity=1;
+  const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+16)+'px';
+});
+</script></body></html>
